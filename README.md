@@ -52,6 +52,8 @@ the app launcher is Cmd+Space, and macOS doesn't allow coloured window borders.
 - `config/ghostty/`: Ghostty with niridori's Nord colours and JetBrains Mono
 - `config/cheatsheets/`: Rift, shell, git, tmux, Neovim and kubectl, shown by `nd-keys`
 - `bin/nd-keys`: pick a cheatsheet (`nd-keys`), or show one (`nd-keys nvim`)
+- `config/tmux/tmux.conf` and `bin/nd-project`: tmux that works with nvim (the same file as niridori's).
+  Ctrl+b f opens a project's session, Ctrl+h j k l move between nvim splits and tmux panes
 - `shell/riftdori.sh`: niridori's shell shortcuts (`ff`, `cd name`, `lg`, `n`, ...)
 
 `install.sh` also adds Oh My Zsh with autosuggestions, zsh-autocomplete and syntax

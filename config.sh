@@ -21,8 +21,16 @@ put "$here/config/ghostty/config" "$conf/ghostty/config"
 put "$here/config/ghostty/themes/nord-riftdori" "$conf/ghostty/themes/nord-riftdori"
 mkdir -p "$conf/riftdori/cheatsheets"
 cp "$here"/config/cheatsheets/*.json "$conf/riftdori/cheatsheets/"
-put "$here/bin/nd-keys" "$HOME/.local/bin/nd-keys"
-chmod +x "$HOME/.local/bin/nd-keys"
+for c in nd-keys nd-project; do
+  put "$here/bin/$c" "$HOME/.local/bin/$c"
+  chmod +x "$HOME/.local/bin/$c"
+done
+
+echo "tmux"
+put "$here/config/tmux/tmux.conf" "$conf/tmux/tmux.conf"
+if [[ -f "$HOME/.tmux.conf" ]]; then
+  echo "  You have a ~/.tmux.conf, which tmux reads instead. Move it away to use this one."
+fi
 
 echo "Zsh"
 put "$here/shell/riftdori.sh" "$HOME/.zsh-config/riftdori.sh"
