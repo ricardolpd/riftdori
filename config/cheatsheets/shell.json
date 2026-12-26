@@ -2,52 +2,152 @@
   "title": "Shell: search, edit and pipe",
   "binds": {
     "1 Search with rg (fast grep, skips .gitignore'd files)": [
-      {"key": "rg TODO", "desc": "Every line with TODO, in every file under here"},
-      {"key": "rg -l old_name", "desc": "Only the names of the files that contain it"},
-      {"key": "rg -n -C 2 error app.log", "desc": "Line numbers, plus 2 lines around each match"},
-      {"key": "rg -i timeout -g '*.yaml'", "desc": "Ignore case, only in .yaml files"},
-      {"key": "rg -w id", "desc": "Whole word: matches id, not width"},
-      {"key": "tail -f app.log | rg ERROR", "desc": "Follow a log, show only the errors"}
+      {
+        "key": "rg TODO",
+        "desc": "Every line with TODO, in every file under here"
+      },
+      {
+        "key": "rg -l old_name",
+        "desc": "Only the names of the files that contain it"
+      },
+      {
+        "key": "rg -n -C 2 error app.log",
+        "desc": "Line numbers, plus 2 lines around each match"
+      },
+      {
+        "key": "rg -i timeout -g '*.yaml'",
+        "desc": "Ignore case, only in .yaml files"
+      },
+      {
+        "key": "rg -w id",
+        "desc": "Whole word: matches id, not width"
+      },
+      {
+        "key": "tail -f app.log | rg ERROR",
+        "desc": "Follow a log, show only the errors"
+      }
     ],
     "2 Filter with grep (works on anything piped in)": [
-      {"key": "grep -v '^#' f | grep -v '^$'", "desc": "Drop comment lines, then blank lines"},
-      {"key": "history | grep docker", "desc": "Commands you ran with docker in them"},
-      {"key": "ps aux | grep -i zen", "desc": "Is it running? (2nd column is the PID)"},
-      {"key": "grep -c ERROR app.log", "desc": "Count matching lines instead of showing them"}
+      {
+        "key": "grep -v '^#' f | grep -v '^$'",
+        "desc": "Drop comment lines, then blank lines"
+      },
+      {
+        "key": "history | grep docker",
+        "desc": "Commands you ran with docker in them"
+      },
+      {
+        "key": "ps aux | grep -i zen",
+        "desc": "Is it running? (2nd column is the PID)"
+      },
+      {
+        "key": "grep -c ERROR app.log",
+        "desc": "Count matching lines instead of showing them"
+      }
     ],
     "3 Change text with sed": [
-      {"key": "sed -n '10,20p' f", "desc": "Show only lines 10 to 20"},
-      {"key": "sed 's/foo/bar/g' f", "desc": "Replace every foo, print it; the file isn't changed"},
-      {"key": "sed -i '' 's/foo/bar/g' f", "desc": "Replace in the file itself (Linux: sed -i, no '')"},
-      {"key": "sed '/^#/d;/^$/d' f", "desc": "Delete comments and blank lines (two commands, ;)"},
-      {"key": "sed -E 's/([0-9]+)px/\\1rem/g' f", "desc": "( ) keeps a part, \\1 puts it back: 12px -> 12rem"},
-      {"key": "rg -l old | xargs sed -i '' 's/old/new/g'", "desc": "Rename across the whole project: find files, then edit them"}
+      {
+        "key": "sed -n '10,20p' f",
+        "desc": "Show only lines 10 to 20"
+      },
+      {
+        "key": "sed 's/foo/bar/g' f",
+        "desc": "Replace every foo, print it; the file isn't changed"
+      },
+      {
+        "key": "sed -i '' 's/foo/bar/g' f",
+        "desc": "Replace in the file itself (Linux: sed -i, no '')"
+      },
+      {
+        "key": "sed '/^#/d;/^$/d' f",
+        "desc": "Delete comments and blank lines (two commands, ;)"
+      },
+      {
+        "key": "sed -E 's/([0-9]+)px/\\1rem/g' f",
+        "desc": "( ) keeps a part, \\1 puts it back: 12px -> 12rem"
+      },
+      {
+        "key": "rg -l old | xargs sed -i '' 's/old/new/g'",
+        "desc": "Rename across the whole project: find files, then edit them"
+      }
     ],
     "4 Pick with ff (fzf with a preview; type to filter, Enter picks)": [
-      {"key": "ff", "desc": "Pick any file under here"},
-      {"key": "nvim $(ff)", "desc": "Open the picked file ($( ) puts a command's output in its place)"},
-      {"key": "rg -l TODO | ff", "desc": "Pick among only the files that have TODO"},
-      {"key": "fd -e log | ff", "desc": "Pick among only the .log files"},
-      {"key": "cat $(ff) | pbcopy", "desc": "Copy a file's contents to the clipboard"},
-      {"key": "git branch --format='%(refname:short)' | fzf | xargs git switch", "desc": "Pick a branch and switch to it"},
-      {"key": "kubectl get pods | fzf | awk '{print $1}'", "desc": "Pick a pod, keep just its name"}
+      {
+        "key": "ff",
+        "desc": "Pick any file under here"
+      },
+      {
+        "key": "nvim $(ff)",
+        "desc": "Open the picked file ($( ) puts a command's output in its place)"
+      },
+      {
+        "key": "rg -l TODO | ff",
+        "desc": "Pick among only the files that have TODO"
+      },
+      {
+        "key": "fd -e log | ff",
+        "desc": "Pick among only the .log files"
+      },
+      {
+        "key": "cat $(ff) | pbcopy",
+        "desc": "Copy a file's contents to the clipboard"
+      },
+      {
+        "key": "git branch --format='%(refname:short)' | fzf | xargs git switch",
+        "desc": "Pick a branch and switch to it"
+      },
+      {
+        "key": "kubectl get pods | fzf | awk '{print $1}'",
+        "desc": "Pick a pod, keep just its name"
+      }
     ],
     "5 Pipes: glue that works with all of the above": [
-      {"key": "a | b", "desc": "a's output becomes b's input"},
-      {"key": "... | xargs cmd", "desc": "Each line becomes an argument to cmd"},
-      {"key": "... | sort | uniq -c | sort -rn | head", "desc": "The most common lines, with counts"},
-      {"key": "awk '{print $1}'", "desc": "First word of each line ($2 second, $NF last)"},
-      {"key": "awk -F, '{print $2}' data.csv", "desc": "Second column of a CSV (-F sets the separator)"},
-      {"key": "jq -r '.items[].name' f.json", "desc": "Pull fields out of JSON"},
-      {"key": "... | pbcopy / pbpaste | ...", "desc": "To and from the clipboard (Linux: wl-copy / wl-paste)"}
+      {
+        "key": "a | b",
+        "desc": "a's output becomes b's input"
+      },
+      {
+        "key": "... | xargs cmd",
+        "desc": "Each line becomes an argument to cmd"
+      },
+      {
+        "key": "... | sort | uniq -c | sort -rn | head",
+        "desc": "The most common lines, with counts"
+      },
+      {
+        "key": "awk '{print $1}'",
+        "desc": "First word of each line ($2 second, $NF last)"
+      },
+      {
+        "key": "awk -F, '{print $2}' data.csv",
+        "desc": "Second column of a CSV (-F sets the separator)"
+      },
+      {
+        "key": "jq -r '.items[].name' f.json",
+        "desc": "Pull fields out of JSON"
+      },
+      {
+        "key": "... | pbcopy / pbpaste | ...",
+        "desc": "To and from the clipboard (Linux: wl-copy / wl-paste)"
+      }
     ],
     "6 niridori shortcuts": [
-      {"key": "eff", "desc": "ff, then open the file in nvim"},
-      {"key": "n / n file", "desc": "nvim here / on a file"},
-      {"key": "lg", "desc": "Lazygit"},
-      {"key": "t", "desc": "tmux: back to your session, or a new one"},
-      {"key": "wta branch", "desc": "New git worktree for a branch, and cd into it"},
-      {"key": "lt", "desc": "Tree of this folder, with git status"}
+      {
+        "key": "eff",
+        "desc": "ff, then open the file in nvim"
+      },
+      {
+        "key": "n / n file",
+        "desc": "nvim here / on a file"
+      },
+      {
+        "key": "lt",
+        "desc": "Tree of this folder, with git status"
+      },
+      {
+        "key": "nd-keys git / tmux",
+        "desc": "The git and tmux cheatsheets"
+      }
     ]
   }
 }

@@ -12,7 +12,7 @@ fi
 echo "Installing apps and tools with Homebrew"
 brew tap acsandmann/tap
 brew install acsandmann/tap/rift
-brew install neovim tree-sitter-cli git jq fzf bat eza zoxide ripgrep fd lazygit starship k9s
+brew install neovim tree-sitter-cli tmux git jq fzf bat eza zoxide ripgrep fd lazygit starship k9s
 brew install --cask ghostty font-jetbrains-mono
 
 # Oh My Zsh with the same plugins as niridori. Built aside, so a failed download leaves nothing half done
