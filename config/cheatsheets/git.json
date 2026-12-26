@@ -1,0 +1,42 @@
+{
+  "title": "Git: Oh My Zsh shortcuts",
+  "binds": {
+    "1 See what changed": [
+      {"key": "gst / gss", "desc": "Status / short status"},
+      {"key": "gd / gds", "desc": "Diff / diff of what's staged"},
+      {"key": "glog / gloga", "desc": "History as a graph / every branch"},
+      {"key": "lg", "desc": "Lazygit, for all of it at once"}
+    ],
+    "2 Save work": [
+      {"key": "ga file / gaa", "desc": "Stage a file / everything"},
+      {"key": "gapa", "desc": "Stage piece by piece (y/n for each change)"},
+      {"key": "gcmsg \"message\"", "desc": "Commit with a message"},
+      {"key": "gc / gca", "desc": "Commit in the editor / stage all and commit"},
+      {"key": "gc!", "desc": "Change the last commit (amend)"},
+      {"key": "gcan!", "desc": "Add everything to the last commit, same message"}
+    ],
+    "3 Branches": [
+      {"key": "gsw name / gswc name", "desc": "Switch to a branch / create one"},
+      {"key": "gcm", "desc": "Back to main (not commit!)"},
+      {"key": "gb / gbd name", "desc": "List branches / delete one"},
+      {"key": "gm name", "desc": "Merge a branch into this one"},
+      {"key": "wta name", "desc": "New worktree for a branch, and cd into it"}
+    ],
+    "4 Share": [
+      {"key": "gl / gp", "desc": "Pull / push"},
+      {"key": "gpsup", "desc": "First push of a new branch"},
+      {"key": "gpf", "desc": "Force push, safely (after a rebase or amend)"},
+      {"key": "gf / gfa", "desc": "Fetch / fetch everything and prune"},
+      {"key": "gcl url", "desc": "Clone"}
+    ],
+    "5 Undo and tidy": [
+      {"key": "grs file", "desc": "Throw away changes to a file"},
+      {"key": "grh file", "desc": "Unstage a file (keeps the changes)"},
+      {"key": "grhh", "desc": "Throw away ALL uncommitted changes"},
+      {"key": "gsta / gstp / gstl", "desc": "Stash changes away / bring back / list"},
+      {"key": "grbi HEAD~3", "desc": "Rewrite the last 3 commits (squash, reword)"},
+      {"key": "grbc / grba", "desc": "Continue / abort a rebase"},
+      {"key": "gcp hash", "desc": "Copy one commit onto this branch"}
+    ]
+  }
+}

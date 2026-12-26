@@ -1,0 +1,37 @@
+{
+  "title": "tmux: press Ctrl+b, let go, then the key",
+  "binds": {
+    "1 Sessions (keep running after you close the terminal)": [
+      {"key": "t", "desc": "Back to your session, or start one called Work"},
+      {"key": "Ctrl+b d", "desc": "Leave it running in the background (detach)"},
+      {"key": "Ctrl+b s", "desc": "Pick a session from a list"},
+      {"key": "Ctrl+b $", "desc": "Rename this session"},
+      {"key": "tmux new -s name", "desc": "New session with a name"},
+      {"key": "tmux ls", "desc": "List sessions"},
+      {"key": "tmux attach -t name", "desc": "Go back to one"},
+      {"key": "tmux kill-session -t name", "desc": "Close one for good"}
+    ],
+    "2 Windows (like tabs)": [
+      {"key": "Ctrl+b c", "desc": "New window"},
+      {"key": "Ctrl+b n / p", "desc": "Next / previous window"},
+      {"key": "Ctrl+b 0-9", "desc": "Go to window by number"},
+      {"key": "Ctrl+b w", "desc": "Pick from every window"},
+      {"key": "Ctrl+b ,", "desc": "Rename window"},
+      {"key": "Ctrl+b &", "desc": "Close window"}
+    ],
+    "3 Panes (splits)": [
+      {"key": "Ctrl+b %", "desc": "Split left | right"},
+      {"key": "Ctrl+b \"", "desc": "Split top / bottom"},
+      {"key": "Ctrl+b ← → ↑ ↓", "desc": "Move between panes"},
+      {"key": "Ctrl+b z", "desc": "Zoom this pane in and out"},
+      {"key": "Ctrl+b x", "desc": "Close pane"},
+      {"key": "Ctrl+b Space", "desc": "Cycle pane layouts"},
+      {"key": "Ctrl+b { / }", "desc": "Swap pane with previous / next"}
+    ],
+    "4 Scroll and copy": [
+      {"key": "Ctrl+b [", "desc": "Scroll mode: arrows or PgUp, q to leave"},
+      {"key": "/ text (in scroll mode)", "desc": "Search the scrollback"},
+      {"key": "Ctrl+b ?", "desc": "Every key, when you forget"}
+    ]
+  }
+}
