@@ -5,11 +5,18 @@
 set -euo pipefail
 sheets="${XDG_CONFIG_HOME:-$HOME/.config}/riftdori/cheatsheets"
 
+# Keys in bold with the description beside them, or on the next line when the key is long
 show() {
-  jq -r '.title as $t | "\u001b[1;34m\($t)\u001b[0m",
-    (.binds | to_entries[] | "", "\u001b[34m\(.key | sub("^[0-9]+ "; "") | ascii_downcase)\u001b[0m",
-      (.value[] | "  \u001b[1m\(.key)\u001b[0m\t\(.desc)"))' "$sheets/$1.json" |
-    awk -F'\t' '{ if (NF==2) printf "%-30s %s\n", $1, $2; else print }'
+  jq -r '"T\t\(.title)", (.binds | to_entries[] | "S\t\(.key | sub("^[0-9]+ "; ""))",
+      (.value[] | "K\t\(.key)\t\(.desc)"))' "$sheets/$1.json" |
+    LC_ALL=C awk -F'\t' -v w=28 '
+      function width(s,  t) { t = s; gsub(/[\200-\277]/, "", t); return length(t) }
+      $1 == "T" { printf "\033[1;34m%s\033[0m\n", $2 }
+      $1 == "S" { printf "\n\033[34m%s\033[0m\n", $2 }
+      $1 == "K" {
+        if (width($2) <= w) printf "  \033[1m%s\033[0m%*s  %s\n", $2, w - width($2), "", $3
+        else printf "  \033[1m%s\033[0m\n  %*s  \033[2m%s\033[0m\n", $2, w, "", $3
+      }'
 }
 
 case "${1:-}" in
