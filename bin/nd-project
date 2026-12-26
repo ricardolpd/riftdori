@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# nd-project          pick a project folder and open its tmux session
+# nd-project FOLDER   open that folder's session
+# A new session has nvim in window 1 and a shell in window 2.
+# Looks for git repos two levels down in: ~/source ~/projects ~/code ~/src
+# (change with ND_PROJECT_DIRS="~/work ~/other")
+set -euo pipefail
+
+roots=()
+for d in ${ND_PROJECT_DIRS:-~/source ~/projects ~/code ~/src}; do
+  d="${d/#\~/$HOME}"; [[ -d "$d" ]] && roots+=("$d")
+done
+
+case "${1:-}" in
+  -h|--help) sed -n '2,6s/^# //p' "$0"; exit ;;
+  "")
+    (( ${#roots[@]} )) || { echo "No project folders found. Set ND_PROJECT_DIRS" >&2; exit 1; }
+    dir=$(find "${roots[@]}" -mindepth 2 -maxdepth 3 -name .git -prune 2>/dev/null |
+      sed 's#/\.git$##' | sort -u | sed "s#^$HOME#~#" |
+      fzf --prompt 'Project > ' --preview 'ls -A "$(echo {} | sed "s#^~#$HOME#")"') || exit 0
+    dir="${dir/#\~/$HOME}" ;;
+  *) dir=$(cd "$1" && pwd) ;;
+esac
+
+# tmux doesn't allow dots or colons in session names
+name=$(basename "$dir" | tr '.:' '__')
+
+if ! tmux has-session -t "=$name" 2>/dev/null; then
+  tmux new-session -ds "$name" -c "$dir" -n code
+  tmux send-keys -t "=$name:code" "nvim ." Enter
+  tmux new-window -dt "=$name" -c "$dir" -n shell
+fi
+
+if [[ -n "${TMUX:-}" ]]; then tmux switch-client -t "=$name"
+else tmux attach -t "=$name"; fi
