@@ -1,0 +1,209 @@
+# riftdori: Rift set up to scroll and use the same keys as niridori's niri.
+# Installed to ~/.config/rift/config.toml by ./config.sh. Hot reload is on, so saving applies it.
+#
+# "mod" = Ctrl + Option, in place of niri's Super. Plain Option is left alone
+# because VS Code relies on it (Option+Up/Down move line, Shift+Option+F format, ...).
+
+[settings]
+# Rift's default is to start with tiling OFF until you press the toggle key.
+# This is the main reason "half the commands do nothing". Turn tiling on everywhere:
+default_disable = false
+
+animate = true
+animation_duration = 0.2
+animation_fps = 0.0
+animation_easing = "ease_in_out"
+
+focus_follows_mouse = false       # calmer on a trackpad-only laptop
+mouse_follows_focus = false
+mouse_hides_on_focus = false
+
+auto_focus_blacklist = ["com.apple.Spotlight", "com.raycast.macos"]
+run_on_start = []
+hot_reload = true
+
+[settings.layout]
+mode = "scrolling"                # niri-style for every workspace
+window_insertion_point = "next_to_selection"
+
+[settings.layout.scrolling]
+column_width_ratio = 0.75          # wider than half, so the next window slides off-screen like niri
+preserve_window_sizes = false     # new windows get the column width, not their old size
+expand_single_column = false     # a lone window keeps its width, like niri
+min_column_width_ratio = 0.3
+max_column_width_ratio = 1.0
+preset_column_widths = [0.3333, 0.5, 0.6667, 1.0]
+alignment = "left"
+focus_navigation_style = "niri"
+
+[settings.layout.scrolling.gestures]
+enabled = true                    # 3-finger swipe left/right moves along the strip
+invert_horizontal = false
+fingers = 3
+propagate_to_workspace_swipe = true
+
+[settings.layout.gaps.outer]
+top = 6
+left = 6
+bottom = 6
+right = 6
+
+[settings.layout.gaps.inner]
+horizontal = 6
+vertical = 6
+
+[settings.ui.mission_control]
+enabled = true                    # niri-style overview (needs a Rift restart the first time)
+activate_on_hotkey_release = false
+show_empty_workspaces = true
+
+[settings.ui.menu_bar]
+enabled = true                    # shows which workspace you're on
+show_empty = false
+show_binding_mode = true
+mode = "all"
+active_label = "index"
+display_style = "label"
+show_fullscreen_indicator = false
+layout_folder = "~/.config/rift/layouts"
+
+[settings.ui.stack_line]
+enabled = true
+hover = "hover"
+horiz_placement = "top"
+vert_placement = "left"
+thickness = 28.0
+spacing = 0.0
+
+[settings.gestures]
+# Off, because the 3-finger swipe above is used for scrolling the strip
+# (and keeps going into the next workspace at the end).
+enabled = false
+consume_dock_swipe = true
+invert_horizontal_swipe = false
+swipe_vertical_tolerance = 0.4
+skip_empty = true
+fingers = 3
+distance_pct = 0.08
+haptics_enabled = true
+
+[settings.drag_drop]
+enabled = true
+modifier = "fn"                   # hold fn and drag a window to move it
+action1 = "move"
+drop_action = "swap"
+drop_zone_fraction = 0.25
+preview = true
+
+[virtual_workspaces]
+mode = "per_display"
+enabled = true
+default_workspace_count = 9
+auto_assign_windows = true
+preserve_focus_per_workspace = true
+workspace_auto_back_and_forth = true
+prevent_wrapping = true
+reapply_app_rules_on_title_change = false
+workspace_rules = []
+workspace_names = []
+
+# Float things that should never tile
+app_rules = [
+  { title_substring = "Preferences", floating = true },
+  { title_substring = "Settings", floating = true },
+  { app_id = "com.apple.systempreferences", floating = true },
+  { app_id = "com.apple.calculator", floating = true },
+]
+
+[modifier_combinations]
+mod = "Ctrl + Alt"
+"mod shift" = "Ctrl + Alt + Shift"
+# Where niri uses Super+Alt, use mod + Cmd
+"mod cmd" = "Ctrl + Alt + Meta"
+
+[keys]
+# Same layout as niridori's niri keys: read "Super" there as "mod" (Ctrl+Option) here.
+# mod + / shows the cheatsheet.
+
+# --- help
+"mod + Slash" = { "exec" = ["/bin/bash", "-c", "open -na Ghostty --args -e /bin/zsh -lc 'PATH=/opt/homebrew/bin:$PATH ~/.local/bin/nd-keys'"] }
+
+# --- escape hatch: tiling on/off for the current macOS Space
+"mod + Z" = "toggle_space_activated"
+
+# --- 1 Move: focus (arrows and vim keys)
+"mod + Left" = { move_focus = "left" }
+"mod + Right" = { move_focus = "right" }
+"mod + Up" = { move_focus = "up" }
+"mod + Down" = { move_focus = "down" }
+"mod + H" = { move_focus = "left" }
+"mod + J" = { move_focus = "down" }
+"mod + K" = { move_focus = "up" }
+"mod + L" = { move_focus = "right" }
+"mod + U" = "next_workspace"
+"mod + I" = "prev_workspace"
+"mod + Tab" = "show_mission_control_all"            # see everything
+"mod + O" = "show_mission_control_all"
+
+"mod + 1" = { switch_to_workspace = 0 }
+"mod + 2" = { switch_to_workspace = 1 }
+"mod + 3" = { switch_to_workspace = 2 }
+"mod + 4" = { switch_to_workspace = 3 }
+"mod + 5" = { switch_to_workspace = 4 }
+"mod + 6" = { switch_to_workspace = 5 }
+"mod + 7" = { switch_to_workspace = 6 }
+"mod + 8" = { switch_to_workspace = 7 }
+"mod + 9" = { switch_to_workspace = 8 }
+
+# --- 2 Carry: move windows
+"mod shift + Left" = { move_node = "left" }
+"mod shift + Right" = { move_node = "right" }
+"mod shift + Up" = { move_node = "up" }
+"mod shift + Down" = { move_node = "down" }
+"mod shift + H" = { move_node = "left" }
+"mod shift + J" = { move_node = "down" }
+"mod shift + L" = { move_node = "right" }
+# (mod shift + K is K9s, like in niridori; use mod shift + Up)
+"mod shift + U" = { move_window_to_workspace = { workspace = "next", follow = true } }
+"mod shift + I" = { move_window_to_workspace = { workspace = "prev", follow = true } }
+"mod + BracketLeft" = { consume_or_expel_window = "left" }    # stack, unstack
+"mod + BracketRight" = { consume_or_expel_window = "right" }
+
+"mod shift + 1" = { move_window_to_workspace = 0 }
+"mod shift + 2" = { move_window_to_workspace = 1 }
+"mod shift + 3" = { move_window_to_workspace = 2 }
+"mod shift + 4" = { move_window_to_workspace = 3 }
+"mod shift + 5" = { move_window_to_workspace = 4 }
+"mod shift + 6" = { move_window_to_workspace = 5 }
+"mod shift + 7" = { move_window_to_workspace = 6 }
+"mod shift + 8" = { move_window_to_workspace = 7 }
+"mod shift + 9" = { move_window_to_workspace = 8 }
+
+# --- 3 Window
+"mod + W" = "close_window"
+"mod + F" = "toggle_fullscreen"
+"mod cmd + F" = "toggle_fullscreen_within_gaps"     # full width (niri: Super+Alt+F)
+"mod + T" = "toggle_window_floating"
+"mod shift + V" = "toggle_focus_floating"           # jump between floating and tiled
+"mod + G" = "toggle_stack"                          # tabs
+"mod + R" = "switch_preset_column_width"            # cycle 1/3, 1/2, 2/3, full
+"mod shift + R" = { switch_preset_column_width = { backwards = true } }
+"mod + Minus" = "resize_window_shrink"
+"mod + Equal" = "resize_window_grow"
+"mod shift + Minus" = { resize_window_shrink = "vertical" }
+"mod shift + Equal" = { resize_window_grow = "vertical" }
+"mod + C" = "center_selection"
+
+# --- 4 Open (open -a jumps to the app if it's already running, like nd-app)
+"mod + Enter" = { "exec" = ["/bin/bash", "-c", "open -na Ghostty"] }
+"mod shift + B" = { "exec" = ["/bin/bash", "-c", "open -a Zen"] }
+"mod shift + F" = { "exec" = ["/bin/bash", "-c", "open ~"] }
+"mod shift + N" = { "exec" = ["/bin/bash", "-c", "open -a 'Visual Studio Code'"] }
+"mod shift + M" = { "exec" = ["/bin/bash", "-c", "open -a Feishin"] }
+"mod shift + A" = { "exec" = ["/bin/bash", "-c", "open https://claude.ai"] }
+"mod shift + Y" = { "exec" = ["/bin/bash", "-c", "open https://youtube.com"] }
+"mod shift + K" = { "exec" = ["/bin/bash", "-lc", "open -na Ghostty --args -e k9s"] }
+
+# --- other layouts for a workspace, if one ever needs it
+"mod cmd + T" = { set_workspace_layout = { mode = "traditional" } }
+"mod cmd + S" = { set_workspace_layout = { mode = "scrolling" } }

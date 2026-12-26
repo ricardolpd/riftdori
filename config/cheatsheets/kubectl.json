@@ -1,0 +1,38 @@
+{
+  "title": "Kubectl",
+  "provider": "kubectl",
+  "binds": {
+    "1 Where am I": [
+      {"key": "kubectl config get-contexts", "desc": "List clusters"},
+      {"key": "kubectl config use-context X", "desc": "Switch cluster"},
+      {"key": "kubectl config set-context --current --namespace=X", "desc": "Switch namespace"},
+      {"key": "kubectl get ns", "desc": "List namespaces"}
+    ],
+    "2 Look": [
+      {"key": "kubectl get pods", "desc": "Pods here"},
+      {"key": "kubectl get pods -A", "desc": "Pods everywhere"},
+      {"key": "kubectl get pods -o wide", "desc": "With node and IP"},
+      {"key": "kubectl get pods -w", "desc": "Watch changes"},
+      {"key": "kubectl get deploy,svc,ing", "desc": "Other resources"},
+      {"key": "kubectl get deploy X -o yaml", "desc": "Full YAML"}
+    ],
+    "3 Debug": [
+      {"key": "kubectl describe pod X", "desc": "Events, why it's stuck"},
+      {"key": "kubectl logs -f X", "desc": "Follow logs"},
+      {"key": "kubectl logs X --previous", "desc": "Logs before the crash"},
+      {"key": "kubectl exec -it X -- sh", "desc": "Shell inside"},
+      {"key": "kubectl port-forward svc/X 8080:80", "desc": "Open on localhost:8080"},
+      {"key": "kubectl get events --sort-by=.lastTimestamp", "desc": "Recent events"},
+      {"key": "kubectl top pods", "desc": "CPU, memory (needs metrics-server)"}
+    ],
+    "4 Change": [
+      {"key": "kubectl diff -f X.yaml", "desc": "Preview changes"},
+      {"key": "kubectl apply -f X.yaml", "desc": "Apply a file"},
+      {"key": "kubectl rollout restart deploy/X", "desc": "Restart"},
+      {"key": "kubectl rollout status deploy/X", "desc": "Watch a rollout"},
+      {"key": "kubectl rollout undo deploy/X", "desc": "Roll back"},
+      {"key": "kubectl scale deploy/X --replicas=3", "desc": "Scale"},
+      {"key": "kubectl delete pod X", "desc": "Delete a pod"}
+    ]
+  }
+}
