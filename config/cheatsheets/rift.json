@@ -1,0 +1,44 @@
+{
+  "title": "Rift (mod = Ctrl+Option)",
+  "binds": {
+    "1 Move": [
+      {"key": "mod ← → ↑ ↓ / H J K L", "desc": "Focus window"},
+      {"key": "mod 1–9", "desc": "Workspace"},
+      {"key": "mod U / I", "desc": "Next / previous workspace"},
+      {"key": "mod Tab (or O)", "desc": "See everything"}
+    ],
+    "2 Carry": [
+      {"key": "mod Shift ← → ↑ ↓", "desc": "Move window"},
+      {"key": "mod Shift 1–9", "desc": "To workspace"},
+      {"key": "mod Shift U / I", "desc": "To next / previous workspace"},
+      {"key": "mod [ ]", "desc": "Stack, unstack"}
+    ],
+    "3 Window": [
+      {"key": "mod W", "desc": "Close"},
+      {"key": "mod F", "desc": "Full screen"},
+      {"key": "mod Cmd F", "desc": "Full width"},
+      {"key": "mod T", "desc": "Float"},
+      {"key": "mod Shift V", "desc": "Jump floating / tiled"},
+      {"key": "mod G", "desc": "Tabs"},
+      {"key": "mod R (Shift R back)", "desc": "Cycle widths"},
+      {"key": "mod - =", "desc": "Narrower, wider"},
+      {"key": "mod C", "desc": "Center"}
+    ],
+    "4 Open": [
+      {"key": "Cmd Space", "desc": "Any app"},
+      {"key": "mod Return", "desc": "Terminal (Ghostty)"},
+      {"key": "mod Shift B", "desc": "Browser"},
+      {"key": "mod Shift F", "desc": "Files"},
+      {"key": "mod Shift N", "desc": "VS Code"},
+      {"key": "mod Shift M", "desc": "Feishin"},
+      {"key": "mod Shift A", "desc": "Claude"},
+      {"key": "mod Shift Y", "desc": "YouTube"},
+      {"key": "mod Shift K", "desc": "K9s"}
+    ],
+    "5 Other": [
+      {"key": "mod Z", "desc": "Tiling on/off here"},
+      {"key": "mod /", "desc": "Cheatsheets"},
+      {"key": "fn + drag", "desc": "Move a window"}
+    ]
+  }
+}

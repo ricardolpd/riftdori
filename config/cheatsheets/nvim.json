@@ -1,0 +1,38 @@
+{
+  "title": "Neovim",
+  "provider": "nvim",
+  "binds": {
+    "1 Survive": [
+      {"key": "i", "desc": "Start typing"},
+      {"key": "Esc", "desc": "Stop typing"},
+      {"key": "Ctrl+s", "desc": "Save"},
+      {"key": "u", "desc": "Undo"},
+      {"key": "Ctrl+r", "desc": "Redo"},
+      {"key": "Space q q", "desc": "Quit everything"}
+    ],
+    "2 Get around": [
+      {"key": "Space Space", "desc": "Open a file by name"},
+      {"key": "Space /", "desc": "Search in all files"},
+      {"key": "Space e", "desc": "File sidebar"},
+      {"key": "Shift+h", "desc": "Previous open file"},
+      {"key": "Shift+l", "desc": "Next open file"},
+      {"key": "Space b d", "desc": "Close this file"}
+    ],
+    "3 Edit": [
+      {"key": "w / b", "desc": "Next / previous word"},
+      {"key": "ciw", "desc": "Replace this word"},
+      {"key": "dd", "desc": "Cut line"},
+      {"key": "yy", "desc": "Copy line"},
+      {"key": "p", "desc": "Paste"},
+      {"key": "gcc", "desc": "Comment line"}
+    ],
+    "4 Code": [
+      {"key": "gd", "desc": "Go to definition"},
+      {"key": "K", "desc": "Show docs"},
+      {"key": "Space c r", "desc": "Rename everywhere"},
+      {"key": "Space c a", "desc": "Suggested fixes"},
+      {"key": "]d", "desc": "Next problem"},
+      {"key": "Space g g", "desc": "Lazygit"}
+    ]
+  }
+}

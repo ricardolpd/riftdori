@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# nd-keys         pick a cheatsheet from a list
+# nd-keys NAME    show a cheatsheet
+# nd-keys list    list their names
+set -euo pipefail
+sheets="${XDG_CONFIG_HOME:-$HOME/.config}/riftdori/cheatsheets"
+
+show() {
+  jq -r '.title as $t | "\u001b[1;34m\($t)\u001b[0m",
+    (.binds | to_entries[] | "", "\u001b[34m\(.key | sub("^[0-9]+ "; "") | ascii_downcase)\u001b[0m",
+      (.value[] | "  \u001b[1m\(.key)\u001b[0m\t\(.desc)"))' "$sheets/$1.json" |
+    awk -F'\t' '{ if (NF==2) printf "%-30s %s\n", $1, $2; else print }'
+}
+
+case "${1:-}" in
+  list) for f in "$sheets"/*.json; do basename "$f" .json; done ;;
+  -h|--help) sed -n '2,4s/^# //p' "$0" ;;
+  "")
+    name=$(for f in "$sheets"/*.json; do basename "$f" .json; done |
+      fzf --ansi --prompt 'Cheatsheet > ' --preview "$0 {}" --preview-window right,75%) || exit 0
+    show "$name" | less -R ;;
+  *) [[ -f "$sheets/$1.json" ]] || { echo "No cheatsheet called '$1'. Run: nd-keys list" >&2; exit 1; }
+     show "$1" ;;
+esac

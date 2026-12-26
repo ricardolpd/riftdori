@@ -1,0 +1,31 @@
+{
+  "title": "Shell (omz)",
+  "binds": {
+    "1 Find": [
+      {"key": "ff", "desc": "Find a file"},
+      {"key": "eff", "desc": "Find a file, open in nvim"},
+      {"key": "cd name", "desc": "Jump to a folder you've visited"},
+      {"key": "Ctrl+r", "desc": "Search past commands"},
+      {"key": "→", "desc": "Accept the grey suggestion"}
+    ],
+    "2 Files": [
+      {"key": "ls / lsa", "desc": "List / with hidden"},
+      {"key": "lt / lta", "desc": "Tree / with hidden"},
+      {"key": ".. / ...", "desc": "Up one / two folders"},
+      {"key": "n", "desc": "nvim here"}
+    ],
+    "3 Git": [
+      {"key": "lg", "desc": "Lazygit"},
+      {"key": "gst", "desc": "Status"},
+      {"key": "ga / gaa", "desc": "Add / add all"},
+      {"key": "gcm \"msg\"", "desc": "Commit"},
+      {"key": "gp / gl", "desc": "Push / pull"},
+      {"key": "gco / gcb", "desc": "Switch / new branch"},
+      {"key": "wta branch", "desc": "New worktree"}
+    ],
+    "4 Other": [
+      {"key": "t", "desc": "tmux session"},
+      {"key": "nd-keys", "desc": "Cheatsheets"}
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+# Nord, with the same colours as niridori's nord theme
+theme = nord-riftdori
+font-family = JetBrains Mono
+font-size = 14
+window-padding-x = 10
+window-padding-y = 10
+macos-titlebar-style = hidden
