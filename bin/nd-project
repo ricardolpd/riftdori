@@ -2,17 +2,19 @@
 # nd-project          pick a project folder and open its tmux session
 # nd-project FOLDER   open that folder's session
 # A new session has nvim in window 1 and a shell in window 2.
-# Looks for git repos two levels down in: ~/source ~/projects ~/code ~/src
-# (change with ND_PROJECT_DIRS="~/work ~/other")
+# Looks for git repos two levels down in your projects folder: the one nd-git uses
+# (~/.config/omarchy-lite/projects-dir), else ~/source ~/projects ~/code ~/src.
+# Or set ND_PROJECT_DIRS="~/work ~/other"
 set -euo pipefail
 
+saved=$(cat "${XDG_CONFIG_HOME:-$HOME/.config}/omarchy-lite/projects-dir" 2>/dev/null || true)
 roots=()
-for d in ${ND_PROJECT_DIRS:-~/source ~/projects ~/code ~/src}; do
+for d in ${ND_PROJECT_DIRS:-${saved:-~/source ~/projects ~/code ~/src}}; do
   d="${d/#\~/$HOME}"; [[ -d "$d" ]] && roots+=("$d")
 done
 
 case "${1:-}" in
-  -h|--help) sed -n '2,6s/^# //p' "$0"; exit ;;
+  -h|--help) sed -n '2,7s/^# //p' "$0"; exit ;;
   "")
     (( ${#roots[@]} )) || { echo "No project folders found. Set ND_PROJECT_DIRS" >&2; exit 1; }
     dir=$(find "${roots[@]}" -mindepth 2 -maxdepth 3 -name .git -prune 2>/dev/null |
