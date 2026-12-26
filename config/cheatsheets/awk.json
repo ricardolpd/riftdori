@@ -1,0 +1,40 @@
+{
+  "title": "awk: work with columns (pattern {action}, for every line)",
+  "binds": {
+    "1 Columns": [
+      {"key": "awk '{print $1}'", "desc": "First column ($0 is the whole line)"},
+      {"key": "awk '{print $NF}'", "desc": "Last column ($NF = number of fields)"},
+      {"key": "awk '{print $2, $1}'", "desc": "Swap two columns; the comma puts a space"},
+      {"key": "awk -F, '{print $3}' f.csv", "desc": "-F sets the separator: , for CSV, : for paths"},
+      {"key": "awk -F, -v OFS=' | ' '{$1=$1} 1' f.csv", "desc": "Change the separator: commas become ' | '"},
+      {"key": "awk -F, '{printf \"%-10s %s\\n\", $1, $3}'", "desc": "Line columns up (%-10s = 10 wide)"}
+    ],
+    "2 Pick lines": [
+      {"key": "awk 'NR==5'", "desc": "Line 5 (NR = line number)"},
+      {"key": "awk 'NR>1'", "desc": "Skip the header line"},
+      {"key": "awk '/ERROR/'", "desc": "Lines with ERROR, like grep"},
+      {"key": "awk '/porto/ && /ann/'", "desc": "Lines with both (|| for either, ! for not)"},
+      {"key": "awk -F, 'NR>1 && $2 > 30'", "desc": "Rows where column 2 is over 30"},
+      {"key": "awk 'length > 80'", "desc": "Lines longer than 80 characters"},
+      {"key": "awk NF", "desc": "Drop empty lines"}
+    ],
+    "3 Count and add up (END runs after the last line)": [
+      {"key": "awk '{s+=$2} END {print s}'", "desc": "Total of column 2"},
+      {"key": "awk -F, 'NR>1 {s+=$2; n++} END {print s/n}'", "desc": "Average of column 2, without the header"},
+      {"key": "awk '{c[$1]+=$2} END {for (k in c) print k, c[k]}'", "desc": "Total of column 2 for each value in column 1"},
+      {"key": "awk '{c[$1]++} END {for (k in c) print c[k], k}'", "desc": "How many times each value appears"},
+      {"key": "awk 'END {print NR}'", "desc": "Count lines (like wc -l)"}
+    ],
+    "4 Change text": [
+      {"key": "awk '{gsub(/foo/, \"bar\")} 1'", "desc": "Replace every foo; the 1 means print the line"},
+      {"key": "awk '{$2=\"x\"} 1'", "desc": "Overwrite column 2"},
+      {"key": "awk '!seen[$0]++'", "desc": "Remove repeated lines, keeping the order"}
+    ],
+    "5 In pipes": [
+      {"key": "ps aux | awk 'NR>1 {print $2, $11}'", "desc": "PID and command of every process"},
+      {"key": "kubectl get pods | awk '$3 != \"Running\"'", "desc": "Pods that aren't running"},
+      {"key": "df -h | awk '$5+0 > 80'", "desc": "Disks over 80% full ($5+0 turns 85% into 85)"},
+      {"key": "history | awk '{print $2}' | sort | uniq -c | sort -rn | head", "desc": "Your most used commands"}
+    ]
+  }
+}

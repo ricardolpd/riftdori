@@ -145,8 +145,8 @@
         "desc": "Tree of this folder, with git status"
       },
       {
-        "key": "nd-keys git / tmux",
-        "desc": "The git and tmux cheatsheets"
+        "key": "nd-keys fzf / awk / git / tmux",
+        "desc": "More cheatsheets"
       }
     ]
   }
