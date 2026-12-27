@@ -18,7 +18,17 @@
       {"key": "Shift+l", "desc": "Next open file"},
       {"key": "Space b d", "desc": "Close this file"}
     ],
-    "3 Edit": [
+    "3 Select": [
+      {"key": "V", "desc": "Select the line; j / k (or ↓ ↑) for more lines"},
+      {"key": "viw", "desc": "Select the word you're on"},
+      {"key": "v", "desc": "Start selecting, then move: h / l (or ← →) by letter"},
+      {"key": "v then e / b", "desc": "Select forward / back a word; press again for more"},
+      {"key": "v then $ / ^", "desc": "Select to the end / start of the line"},
+      {"key": "ggVG", "desc": "Select everything"},
+      {"key": "y / d / c", "desc": "With text selected: copy / cut / replace"},
+      {"key": "Esc", "desc": "Stop selecting"}
+    ],
+    "4 Edit": [
       {"key": "w / b", "desc": "Next / previous word"},
       {"key": "ciw", "desc": "Replace this word"},
       {"key": "dd", "desc": "Cut line"},
@@ -26,7 +36,15 @@
       {"key": "p", "desc": "Paste"},
       {"key": "gcc", "desc": "Comment line"}
     ],
-    "4 Code": [
+    "5 Terminal and back to code": [
+      {"key": "Ctrl+/", "desc": "Open the terminal below, or hide it"},
+      {"key": "Ctrl+k", "desc": "From the terminal up to your code"},
+      {"key": "Ctrl+j", "desc": "From your code down to the terminal"},
+      {"key": "Ctrl+h / Ctrl+l", "desc": "Go left / right: sidebar, splits, Claude"},
+      {"key": "Esc Esc (quickly)", "desc": "In the terminal: stop typing, to scroll or copy; i to type again"},
+      {"key": "Ctrl+b 2 / Ctrl+b 1", "desc": "In an nd-project session: to the shell tab / back to nvim"}
+    ],
+    "6 Code": [
       {"key": "gd", "desc": "Go to definition"},
       {"key": "K", "desc": "Show docs"},
       {"key": "Space c r", "desc": "Rename everywhere"},
