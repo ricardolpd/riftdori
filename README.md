@@ -54,6 +54,7 @@ the app launcher is Cmd+Space, and macOS doesn't allow coloured window borders.
 - `bin/nd-keys`: pick a cheatsheet (`nd-keys`), or show one (`nd-keys nvim`)
 - `config/tmux/tmux.conf` and `bin/nd-project`: tmux that works with nvim (the same file as niridori's).
   Ctrl+b f opens a project's session, Ctrl+h j k l move between nvim splits and tmux panes
+- `config/lazygit/config.yml`: diffs show the whole file, with colours and line numbers from delta
 - `shell/riftdori.sh`: niridori's shell shortcuts (`ff`, `cd name`, `lg`, `n`, ...)
 
 `install.sh` also adds Oh My Zsh with autosuggestions, zsh-autocomplete and syntax

@@ -32,6 +32,9 @@ if [[ -f "$HOME/.tmux.conf" ]]; then
   echo "  You have a ~/.tmux.conf, which tmux reads instead. Move it away to use this one."
 fi
 
+echo "lazygit"
+put "$here/config/lazygit/config.yml" "${XDG_CONFIG_HOME:-$HOME/Library/Application Support}/lazygit/config.yml"
+
 echo "Zsh"
 put "$here/shell/riftdori.sh" "$HOME/.zsh-config/riftdori.sh"
 rc="$HOME/.zshrc"

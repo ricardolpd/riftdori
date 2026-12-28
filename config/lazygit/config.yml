@@ -1,0 +1,6 @@
+git:
+  # Show the whole file, not just the changed lines
+  diffContextSize: 99999
+  diffRenderers:
+    - command: delta --dark --paging=never --line-numbers
+      colorArg: always
