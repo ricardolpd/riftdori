@@ -20,7 +20,7 @@
       },
       {
         "key": "Ctrl+b 1 / 2",
-        "desc": "Window 1 is nvim, 2 is the shell"
+        "desc": "Tab 1 is nvim, 2 is the shell"
       },
       {
         "key": "Ctrl+b S",
@@ -61,30 +61,30 @@
         "desc": "Close one for good"
       }
     ],
-    "3 Windows (like tabs)": [
+    "3 Tabs (tmux calls them windows)": [
       {
         "key": "Ctrl+b c",
-        "desc": "New window"
+        "desc": "New tab"
       },
       {
         "key": "Ctrl+b n / p",
-        "desc": "Next / previous window"
+        "desc": "Next / previous tab"
       },
       {
         "key": "Ctrl+b 1-9",
-        "desc": "Go to window by number"
+        "desc": "Go to tab by number"
       },
       {
         "key": "Ctrl+b w",
-        "desc": "Pick from every window"
+        "desc": "Pick from every tab"
       },
       {
         "key": "Ctrl+b ,",
-        "desc": "Rename window"
+        "desc": "Rename this tab: clear the old name, type a new one, Enter"
       },
       {
         "key": "Ctrl+b &",
-        "desc": "Close window"
+        "desc": "Close tab"
       }
     ],
     "4 Panes (splits)": [
