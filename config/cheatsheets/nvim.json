@@ -33,10 +33,23 @@
       {"key": "ciw", "desc": "Replace this word"},
       {"key": "dd", "desc": "Cut line"},
       {"key": "yy", "desc": "Copy line"},
-      {"key": "p", "desc": "Paste"},
-      {"key": "gcc", "desc": "Comment line"}
+      {"key": "p", "desc": "Paste"}
     ],
-    "5 Terminal and back to code": [
+    "5 Comment (same keys again to uncomment)": [
+      {"key": "gcc", "desc": "Current line"},
+      {"key": "3gcc", "desc": "3 lines, from the cursor down"},
+      {"key": "V, j / k, then gc", "desc": "Selected lines"},
+      {"key": "gcip", "desc": "Current paragraph"},
+      {"key": "gcgc", "desc": "Uncomment the block of comments around the cursor"}
+    ],
+    "6 Resize splits": [
+      {"key": "Ctrl+w then > / <", "desc": "Wider / narrower"},
+      {"key": "20, Ctrl+w, > / <", "desc": "Wider / narrower by 20 columns"},
+      {"key": "Ctrl+w then =", "desc": "All windows equal"},
+      {"key": "Ctrl+w then |", "desc": "Maximum width"},
+      {"key": ":vertical resize 80", "desc": "Exact width of 80 columns"}
+    ],
+    "7 Terminal and back to code": [
       {"key": "Ctrl+/", "desc": "Open the terminal below, or hide it"},
       {"key": "Ctrl+k", "desc": "From the terminal up to your code"},
       {"key": "Ctrl+j", "desc": "From your code down to the terminal"},
@@ -44,7 +57,7 @@
       {"key": "Esc Esc (quickly)", "desc": "In the terminal: stop typing, to scroll or copy; i to type again"},
       {"key": "Ctrl+b 2 / Ctrl+b 1", "desc": "In an nd-project session: to the shell tab / back to nvim"}
     ],
-    "6 Code": [
+    "8 Code": [
       {"key": "gd", "desc": "Go to definition"},
       {"key": "K", "desc": "Show docs"},
       {"key": "Space c r", "desc": "Rename everywhere"},
