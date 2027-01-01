@@ -50,7 +50,7 @@ the app launcher is Cmd+Space, and macOS doesn't allow coloured window borders.
 
 - `config/rift/config.toml`: Rift, scrolling layout and the keys above
 - `config/ghostty/`: Ghostty with niridori's Nord colours and JetBrains Mono
-- `config/cheatsheets/`: Rift, shell, git, tmux, Neovim and kubectl, shown by `nd-keys`
+- `config/cheatsheets/`: Rift, shell, git, tmux, Neovim (also TypeScript and DiffBandit) and kubectl, shown by `nd-keys`
 - `bin/nd-keys`: pick a cheatsheet (`nd-keys`), or show one (`nd-keys nvim`)
 - `config/tmux/tmux.conf` and `bin/nd-project`: tmux that works with nvim (the same file as niridori's).
   Ctrl+b f opens a project's session, Ctrl+h j k l move between nvim splits and tmux panes

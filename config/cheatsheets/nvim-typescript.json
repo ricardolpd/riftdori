@@ -1,0 +1,45 @@
+{
+  "title": "Neovim + TypeScript",
+  "provider": "nvim-typescript",
+  "binds": {
+    "1 Start debugging": [
+      {"key": "Space d b", "desc": "On a line in any .ts file: add or remove a breakpoint"},
+      {"key": "Space d T (capital t)", "desc": "Debug terminal: type pnpm start, or any Node command"},
+      {"key": "Ctrl+c", "desc": "In the debug terminal: stop the script, keep the terminal"},
+      {"key": "Space d n", "desc": "Or pick a script from a menu"},
+      {"key": "Space d l", "desc": "Run the last one again"},
+      {"key": "Space d t", "desc": "Stop everything, the debug terminal too"}
+    ],
+    "2 When it stops at a breakpoint": [
+      {"key": "Space d c", "desc": "Continue to the next breakpoint"},
+      {"key": "Space d O (capital o)", "desc": "Next line (step over)"},
+      {"key": "Space d i", "desc": "Go into the function (step into)"},
+      {"key": "Space d o", "desc": "Finish this function (step out)"},
+      {"key": "Space d C (capital c)", "desc": "Run to the cursor"},
+      {"key": "Space d e", "desc": "Show the value under the cursor, or of the selection"}
+    ],
+    "3 More debugging": [
+      {"key": "Space d B (capital b)", "desc": "Breakpoint with a condition, like id === 5"},
+      {"key": "Space d u", "desc": "Show or hide the debug panels, and the script's output"},
+      {"key": "Space d r", "desc": "Console: type code to run it where you stopped"},
+      {"key": "Space d c, then Attach", "desc": "Debug a Node process that's already running"}
+    ],
+    "4 Find your way": [
+      {"key": "gd", "desc": "Go to definition"},
+      {"key": "gr", "desc": "Where it's used"},
+      {"key": "gy", "desc": "Go to its type"},
+      {"key": "gI (capital i)", "desc": "Go to the implementation"},
+      {"key": "K", "desc": "Show the type and docs"},
+      {"key": "Ctrl+o", "desc": "Back to where you were"}
+    ],
+    "5 Fix and tidy": [
+      {"key": "]d / [d", "desc": "Next / previous problem"},
+      {"key": "Space c d", "desc": "Show the whole error"},
+      {"key": "Space c a", "desc": "Suggested fixes"},
+      {"key": "Space c M (capital m)", "desc": "Add missing imports"},
+      {"key": "Space c o", "desc": "Organize imports"},
+      {"key": "Space c r", "desc": "Rename everywhere"},
+      {"key": "Space c f", "desc": "Format the file"}
+    ]
+  }
+}
