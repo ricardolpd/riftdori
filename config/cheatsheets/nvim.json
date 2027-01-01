@@ -2,6 +2,16 @@
   "title": "Neovim",
   "provider": "nvim",
   "binds": {
+    "0 Look up keys and plugin docs": [
+      {"key": "Space, then wait", "desc": "Menu of what you can press next; also works after g or ]"},
+      {"key": "Space s k", "desc": "Search all shortcuts: type a plugin's name, or a word like debug"},
+      {"key": "Space s h", "desc": "Search the manuals: type a plugin's name, then Enter"},
+      {"key": "Space s C (capital c)", "desc": "Search all : commands"},
+      {"key": "Space ?", "desc": "Shortcuts only for the window you're in"},
+      {"key": ":Name, space, Tab", "desc": "What a command accepts, like :DiffBandit then Tab"},
+      {"key": "Space l, then Enter", "desc": "On a plugin: its details and GitHub link"},
+      {"key": "g? or ?", "desc": "In many plugin windows: that plugin's keys"}
+    ],
     "1 Survive": [
       {"key": "i", "desc": "Start typing"},
       {"key": "Esc", "desc": "Stop typing"},
@@ -18,7 +28,16 @@
       {"key": "Shift+l", "desc": "Next open file"},
       {"key": "Space b d", "desc": "Close this file"}
     ],
-    "3 Select": [
+    "3 Create and manage files": [
+      {"key": ":e name then :w", "desc": "New file: open it, then save to create it"},
+      {"key": ":e dir/name then :w", "desc": "The same in a folder; missing folders are created"},
+      {"key": ":w name", "desc": "Save a copy under another name; you stay in this file"},
+      {"key": "Space e, then a", "desc": "In the sidebar: new file here; end with / for a folder"},
+      {"key": "r", "desc": "In the sidebar: rename, or edit the path to move it"},
+      {"key": "c", "desc": "In the sidebar: copy to a new name"},
+      {"key": "d", "desc": "In the sidebar: delete (asks first)"}
+    ],
+    "4 Select": [
       {"key": "V", "desc": "Select the line; j / k (or ↓ ↑) for more lines"},
       {"key": "viw", "desc": "Select the word you're on"},
       {"key": "v", "desc": "Start selecting, then move: h / l (or ← →) by letter"},
@@ -28,15 +47,41 @@
       {"key": "y / d / c", "desc": "With text selected: copy / cut / replace"},
       {"key": "Esc", "desc": "Stop selecting"}
     ],
-    "4 Edit": [
+    "5 Edit and comment": [
       {"key": "w / b", "desc": "Next / previous word"},
       {"key": "ciw", "desc": "Replace this word"},
       {"key": "dd", "desc": "Cut line"},
       {"key": "yy", "desc": "Copy line"},
       {"key": "p", "desc": "Paste"},
-      {"key": "gcc", "desc": "Comment line"}
+      {"key": "gcc", "desc": "Comment or uncomment this line"},
+      {"key": "3gcc", "desc": "The same for 3 lines, from the cursor down"},
+      {"key": "V, j / k, then gc", "desc": "Comment or uncomment the selected lines"},
+      {"key": "gcip", "desc": "Comment or uncomment this paragraph"},
+      {"key": "gcgc", "desc": "Uncomment the block of comments around the cursor"}
     ],
-    "5 Terminal and back to code": [
+    "6 Find and replace": [
+      {"key": "/text Enter", "desc": "Find in this file"},
+      {"key": "n / N", "desc": "Next / previous match"},
+      {"key": "*", "desc": "Find the word you're on"},
+      {"key": "Esc", "desc": "Clear the highlights"},
+      {"key": ":%s/old/new/gc", "desc": "Replace in this file, asking each time; leave off c to not ask"},
+      {"key": "Space s r", "desc": "Replace in many files: fill in the form"},
+      {"key": "\\ r", "desc": "In that form, after Esc: replace all"}
+    ],
+    "7 Splits and resizing": [
+      {"key": "Space |", "desc": "Split right"},
+      {"key": "Space -", "desc": "Split below"},
+      {"key": ":vsp name", "desc": "Open or create a file in a split on the right"},
+      {"key": "Ctrl+w then + / -", "desc": "Taller / shorter"},
+      {"key": "Space w m", "desc": "Make this split full size, or put it back"},
+      {"key": "Space w d", "desc": "Close the split; the file stays open"},
+      {"key": "Ctrl+w then > / <", "desc": "Wider / narrower"},
+      {"key": "20, Ctrl+w, > / <", "desc": "Wider / narrower by 20 columns"},
+      {"key": "Ctrl+w then =", "desc": "Make all splits equal"},
+      {"key": "Ctrl+w then |", "desc": "Maximum width"},
+      {"key": ":vertical resize 80", "desc": "Exact width of 80 columns"}
+    ],
+    "8 Terminal and back to code": [
       {"key": "Ctrl+/", "desc": "Open the terminal below, or hide it"},
       {"key": "Ctrl+k", "desc": "From the terminal up to your code"},
       {"key": "Ctrl+j", "desc": "From your code down to the terminal"},
@@ -44,13 +89,14 @@
       {"key": "Esc Esc (quickly)", "desc": "In the terminal: stop typing, to scroll or copy; i to type again"},
       {"key": "Ctrl+b 2 / Ctrl+b 1", "desc": "In an nd-project session: to the shell tab / back to nvim"}
     ],
-    "6 Code": [
+    "9 Code": [
       {"key": "gd", "desc": "Go to definition"},
       {"key": "K", "desc": "Show docs"},
       {"key": "Space c r", "desc": "Rename everywhere"},
       {"key": "Space c a", "desc": "Suggested fixes"},
       {"key": "]d", "desc": "Next problem"},
-      {"key": "Space g g", "desc": "Lazygit"}
+      {"key": "Space g g", "desc": "Lazygit"},
+      {"key": ":DiffBandit git", "desc": "Review your changes; it has its own cheatsheet"}
     ]
   }
 }

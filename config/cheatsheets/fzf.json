@@ -1,0 +1,38 @@
+{
+  "title": "fzf: pick anything from a list (ff is fzf with a preview)",
+  "binds": {
+    "1 Inside fzf": [
+      {"key": "type", "desc": "Filter: letters can be spread out, fzf finds them in order"},
+      {"key": "Ctrl+j / Ctrl+k (or ↓ ↑)", "desc": "Down / up the list"},
+      {"key": "Enter / Esc", "desc": "Pick / give up"},
+      {"key": "Tab / Shift+Tab", "desc": "Mark several (needs -m)"},
+      {"key": "Shift+↑ ↓", "desc": "Scroll the preview"},
+      {"key": "Ctrl+u", "desc": "Clear what you typed"}
+    ],
+    "2 Search words (space between them = all must match)": [
+      {"key": "conf yml", "desc": "Has conf and yml, anywhere, in any order"},
+      {"key": "'exact", "desc": "These exact letters together, not spread out"},
+      {"key": "^src", "desc": "Starts with src"},
+      {"key": ".md$", "desc": "Ends with .md"},
+      {"key": "!test", "desc": "Doesn't have test"},
+      {"key": "lua | vim", "desc": "Has lua or vim"}
+    ],
+    "3 Options": [
+      {"key": "fzf -m", "desc": "Pick several, one per line out"},
+      {"key": "fzf -q text", "desc": "Start with text already typed"},
+      {"key": "fzf -1 -q text", "desc": "Skip the list if only one thing matches"},
+      {"key": "fzf --height 40%", "desc": "Open below the prompt, not full screen"},
+      {"key": "fzf --preview 'bat --color=always {}'", "desc": "Preview each line; {} is the line"},
+      {"key": "fzf -d : --with-nth 1,3", "desc": "Split lines on : and show only parts 1 and 3"}
+    ],
+    "4 Pipe into it, then use the pick": [
+      {"key": "nvim $(ff)", "desc": "Open the picked file"},
+      {"key": "rg -l TODO | fzf -m | xargs nvim", "desc": "Mark some files with TODO, open them all"},
+      {"key": "cd $(fd -t d | fzf)", "desc": "Jump into a folder under here"},
+      {"key": "git log --oneline | fzf | awk '{print $1}' | xargs git show", "desc": "Pick a commit and show it"},
+      {"key": "ps aux | fzf | awk '{print $2}' | xargs kill", "desc": "Pick a process and stop it ($2 is its PID)"},
+      {"key": "brew list | fzf --preview 'brew info {}'", "desc": "Browse what's installed, with details"},
+      {"key": "rg -n TODO | fzf -d : --preview 'bat --color=always {1} --highlight-line {2}'", "desc": "Browse every TODO with the line highlighted in its file"}
+    ]
+  }
+}

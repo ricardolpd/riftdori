@@ -1,0 +1,58 @@
+{
+  "title": "Neovim + DiffBandit (git)",
+  "provider": "nvim-diffbandit",
+  "binds": {
+    "1 Open": [
+      {"key": ":DiffBandit git", "desc": "Everything you've changed, file by file"},
+      {"key": ":DiffBandit current", "desc": "Only the file you're in"},
+      {"key": ":DiffBandit commit", "desc": "The same, with a file list and a commit message box"},
+      {"key": ":DiffBandit", "desc": "Menu with everything it can do"},
+      {"key": "g?", "desc": "Show the keys for the window you're in"},
+      {"key": "q", "desc": "Close it"}
+    ],
+    "2 Review (old on the left, yours on the right)": [
+      {"key": "]c / [c", "desc": "Next / previous change; press again at the end for the next file"},
+      {"key": "]f / [f", "desc": "Next / previous file"},
+      {"key": "gzf", "desc": "Hide or show the unchanged lines"},
+      {"key": "gf", "desc": "Open this file in a new tab"},
+      {"key": "i, then Ctrl+s", "desc": "On the right side: edit the file here, and save"}
+    ],
+    "3 Stage or undo (jump to a change with ]c first)": [
+      {"key": "Space", "desc": "Stage this change, or unstage it. The usual Space menu is off here"},
+      {"key": ">>", "desc": "Throw this change away: puts the old version back; save after"},
+      {"key": "u", "desc": "Undo the last stage or >>"}
+    ],
+    "4 Commit": [
+      {"key": "C (capital c)", "desc": "From the diff to the file list"},
+      {"key": "j / k", "desc": "In the list: pick a file and see its changes"},
+      {"key": "Space", "desc": "In the list: stage or unstage the whole file"},
+      {"key": "Enter", "desc": "In the list: go to that file's diff"},
+      {"key": "a", "desc": "In the list: more, like discard or delete"},
+      {"key": "cc", "desc": "Write the commit message (i to type)"},
+      {"key": "Esc, then :w", "desc": "In the message: commit what's staged"},
+      {"key": "Esc, then Space", "desc": "In the message: change the last commit instead (amend)"}
+    ],
+    "5 Notes for Claude": [
+      {"key": "gn", "desc": "Write a note on this line; Ctrl+s saves it"},
+      {"key": "T (capital t)", "desc": "List your notes"},
+      {"key": "gy", "desc": "Copy all notes with their code, to paste into Claude"}
+    ],
+    "6 History and branches": [
+      {"key": ":DiffBandit log", "desc": "Past commits; Enter opens one"},
+      {"key": "]r / [r", "desc": "In a commit from the log: older / newer commit"},
+      {"key": ":DiffBandit compare main mybranch", "desc": "What a branch changed since main"},
+      {"key": ":DiffBandit branches", "desc": "Branches: Space switches, n makes a new one"},
+      {"key": ":DiffBandit stashes", "desc": "Stashes: n makes one, a applies, p applies and removes"},
+      {"key": ":DiffBandit pr", "desc": "GitHub pull requests"}
+    ],
+    "7 Merge conflicts (yours, result, theirs)": [
+      {"key": ":DiffBandit merge", "desc": "Fix the conflicts in this file"},
+      {"key": "]c / [c", "desc": "Next / previous conflict"},
+      {"key": ">>", "desc": "Use yours (left)"},
+      {"key": "<<", "desc": "Use theirs (right)"},
+      {"key": "gb", "desc": "Use both"},
+      {"key": "gA (capital a)", "desc": "Take everything that doesn't conflict"},
+      {"key": ":w", "desc": "In the middle: save and mark as fixed"}
+    ]
+  }
+}
