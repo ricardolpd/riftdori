@@ -21,7 +21,8 @@ plugins=(zsh-users/zsh-autosuggestions zsh-users/zsh-syntax-highlighting
   zdharma-continuum/fast-syntax-highlighting marlonrichert/zsh-autocomplete)
 if [[ ! -e "$omz" ]]; then
   echo "Installing Oh My Zsh"
-  tmp=$(mktemp -d "$HOME/.oh-my-zsh.XXXXXX"); trap 'rm -rf "$tmp"' EXIT
+  tmp=$(mktemp -d "$HOME/.oh-my-zsh.XXXXXX")
+  trap 'rm -rf "$tmp"' EXIT
   git clone -q --depth 1 https://github.com/ohmyzsh/ohmyzsh.git "$tmp/omz"
   mv "$tmp/omz" "$omz"
 fi
@@ -41,5 +42,7 @@ fi
 "$here/config.sh"
 
 # Rift starts at login from here on
-brew services start rift >/dev/null || true
+rift service install >/dev/null || true
+rift service start >/dev/null || true
+
 echo "Done. Rift needs Accessibility access: System Settings > Privacy & Security > Accessibility."
